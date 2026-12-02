@@ -36,10 +36,11 @@ Bout gnd out I = (V(t,gnd) - V(out,gnd)) / (rol + (roh - rol)*step(V(t,gnd) - V(
 Bdis disch gnd I = (1 - step(V(q,gnd) - 0.5, 0.02)) * V(disch,gnd) / rdis
 .ENDS
 
-* Part names. TLC555: CMOS, high-value divider (assumed 100k). LM555 / NE555: 5k divider.
+* Part names. TLC555: CMOS, high-value divider (assumed 100k). LM555 / NE555: 5k divider, and
+* the LM555 reset threshold (TI SNAS548: 0.4 V min, 0.5 V typ, 1 V max), not the TLC555's 1.1 V.
 .SUBCKT TLC555 gnd trig out reset ctrl thres disch vcc
 X1 gnd trig out reset ctrl thres disch vcc TIMER555 rdiv=100k
 .ENDS
 .SUBCKT LM555 gnd trig out reset ctrl thres disch vcc
-X1 gnd trig out reset ctrl thres disch vcc TIMER555 rdiv=5k
+X1 gnd trig out reset ctrl thres disch vcc TIMER555 rdiv=5k vreset=0.5
 .ENDS
