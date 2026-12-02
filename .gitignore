@@ -1,0 +1,10 @@
+# KiCad
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
+~*
+_autosave-*
+*.bak
+node_modules/
+.figures-*/
