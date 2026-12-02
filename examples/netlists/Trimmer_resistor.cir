@@ -1,0 +1,6 @@
+.title KiCad schematic
+.include models/passives.lib
+XRV1 +5V /Vout 0 TRIMMER Rtot=1k Part=0.5
+VB2 +5V 0 DC 5 
+.tran 100m 3 0
+.end

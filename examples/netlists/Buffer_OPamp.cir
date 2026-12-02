@@ -1,0 +1,7 @@
+.title KiCad schematic
+.include models/opamps.lib
+VB1 +5V 0 DC 5 
+XU1 /in /out /out +5V 0 TLV9061
+VB2 /in 0 PWL( 0 0 1 5 ) 
+.tran 10m 1
+.end

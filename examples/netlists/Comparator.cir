@@ -1,0 +1,10 @@
+.title KiCad schematic
+.include models/comparators.lib
+R3 /out +5V 5k
+VB3 /in 0 PWL( 0 0 1 5 ) 
+R1 0 /2.5 5k
+XU1 /in /2.5 /out +5V 0 LM393LV
+VB2 +5V 0 DC 5 
+R2 /2.5 +5V 5k
+.tran 100m 1 0
+.end

@@ -139,7 +139,7 @@
 					(hide yes)
 				)
 			)
-			(property "Sim.Library" "${SP_BASIC}\\VARYSTOR.lib"
+			(property "Sim.Library" "../models/passives.lib"
 				(at -1.27 11.43 0)
 				(effects
 					(font
@@ -148,7 +148,7 @@
 					(hide yes)
 				)
 			)
-			(property "Sim.Name" "VARYSTOR"
+			(property "Sim.Name" "TRIMMER"
 				(at -5.08 8.89 0)
 				(effects
 					(font
@@ -922,7 +922,7 @@
 				(hide yes)
 			)
 		)
-		(property "Sim.Library" "${SP_BASIC}\\VARYSTOR.lib"
+		(property "Sim.Library" "../models/passives.lib"
 			(at 101.6 67.31 0)
 			(effects
 				(font
@@ -931,7 +931,7 @@
 				(hide yes)
 			)
 		)
-		(property "Sim.Name" "VARYSTOR"
+		(property "Sim.Name" "TRIMMER"
 			(at 97.79 69.85 0)
 			(effects
 				(font

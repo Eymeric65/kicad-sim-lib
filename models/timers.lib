@@ -1,0 +1,45 @@
+* kicad-sim-lib: timers
+* MIT License, see LICENSE.
+*
+* TIMER555: the 555, as its block diagram: a resistor divider (2/3 and 1/3 of VCC, or the CONT
+* pin), two comparators, an SR latch, the output stage and the discharge switch.
+* Numbers from the TI TLC555 datasheet (SLFS043K, typical at 5 V, 25 C):
+*   threshold 3.3 V and trigger 1.66 V (2/3 and 1/3), reset 1.1 V,
+*   discharge 0.06 V at 10 mA (6 ohm), VOH 4.8 V at 1 mA (200 ohm), VOL 0.21 V at 8 mA (26 ohm)
+* Assumptions (not in the datasheet): the divider resistors (rdiv) and the internal delay (tpd).
+* The bipolar NE555 / LM555 uses 5k resistors, hence the name of the part.
+*
+* What it ignores: supply current, output current limit, temperature, the trigger dominating
+* the threshold in every corner case (here the trigger always wins, like in the real chip).
+* Ports (DIP-8 / SOIC-8 order): gnd trig out reset ctrl thres disch vcc
+.SUBCKT TIMER555 gnd trig out reset ctrl thres disch vcc params: rdiv=5k vreset=1.1
++ rdis=6 roh=200 rol=26 tpd=20n
+.func step(x, w) {0.5*(1+tanh(x/w))}
+* divider: ctrl = 2/3 VCC, lo = 1/3 VCC
+R1 vcc ctrl {rdiv}
+R2 ctrl lo {rdiv}
+R3 lo gnd {rdiv}
+* comparators (1 = active): set when trig is below lo, reset when thres is above ctrl
+Bset set gnd V = step(V(lo,gnd) - V(trig,gnd), 5m)
+Bthr thr gnd V = step(V(thres,gnd) - V(ctrl,gnd), 5m)
+Brst rst gnd V = step(V(reset,gnd) - vreset, 50m)
+* SR latch with the trigger winning, cleared by RESET
+* (the held state goes through a steep step: the latch is bistable, never stuck half-way)
+Bq qi gnd V = V(rst,gnd) * (V(set,gnd) + (1 - V(set,gnd))*(1 - V(thr,gnd))*step(V(q,gnd) - 0.5, 0.1))
+Rq qi q 1k
+Cq q gnd {tpd/1k}
+* output: pulled to VCC through roh, or to GND through rol
+Bt t gnd V = V(vcc,gnd) * step(V(q,gnd) - 0.5, 0.02)
+Bout gnd out I = (V(t,gnd) - V(out,gnd)) / (rol + (roh - rol)*step(V(t,gnd) - V(out,gnd), 10m))
+* discharge: fully on when the latch is low (digital, like the output: an analog half-on
+* switch would let an astable settle on its threshold instead of oscillating)
+Bdis disch gnd I = (1 - step(V(q,gnd) - 0.5, 0.02)) * V(disch,gnd) / rdis
+.ENDS
+
+* Part names. TLC555: CMOS, high-value divider (assumed 100k). LM555 / NE555: 5k divider.
+.SUBCKT TLC555 gnd trig out reset ctrl thres disch vcc
+X1 gnd trig out reset ctrl thres disch vcc TIMER555 rdiv=100k
+.ENDS
+.SUBCKT LM555 gnd trig out reset ctrl thres disch vcc
+X1 gnd trig out reset ctrl thres disch vcc TIMER555 rdiv=5k
+.ENDS

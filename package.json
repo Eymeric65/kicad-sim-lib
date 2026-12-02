@@ -1,0 +1,12 @@
+{
+  "name": "kicad-sim-lib",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "examples": "node scripts/export-examples.mjs"
+  },
+  "devDependencies": {
+    "eecircuit-engine": "^1.9.0"
+  }
+}

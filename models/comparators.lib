@@ -1,0 +1,56 @@
+* kicad-sim-lib: comparators
+* MIT License, see LICENSE.
+*
+* COMP_OD: a comparator with an open-drain (open-collector) output, written from the TI LM393LV
+* datasheet (SNOSDA4D, typical values at 5 V, 25 C). It's a behavioural model: 4 lines that you
+* can read, not a transistor copy of the chip.
+*
+* What it models
+*   - input offset (vos) and a finite gain (the decision is a smooth step, vsoft wide)
+*   - the propagation delay (tpd, 600 ns at 10 mV overdrive, RP = 2.5k, CL = 15 pF)
+*   - the open-drain output: 37.5 ohm when on (150 mV at 4 mA), current limited to isc (100 mA)
+*     (a soft limit: V/ron, then isc above a few volts)
+*   - no output below the minimum supply (1.65 V): useful for power-up behaviour
+*   - input capacitance and quiescent current
+* What it ignores
+*   - delay vs overdrive (real comparators get slower with a small overdrive)
+*   - common-mode limits (the LM393LV is rail-to-rail on its inputs anyway), temperature, noise
+*
+* Don't forget the pull-up resistor on the output: without it, the output only pulls low.
+*
+* Ports: inp inm out vcc gnd
+.SUBCKT COMP_OD inp inm out vcc gnd params: vos=0.4m vsoft=0.5m tpd=600n ron=37.5 isc=100m
++ iq=26u cin=3p vmin=1.65
+.func step(x, w) {0.5*(1+tanh(x/w))}
+* 1. the decision: 1 when the output must pull low (inm above inp)
+Bdec dec gnd V = step(V(inm,gnd) - V(inp,gnd) - vos, vsoft)
+* 2. the delay: an RC whose output crosses 0.5 after tpd, then squared again
+Rdl dec dl 1k
+Cdl dl gnd {tpd/0.693147/1k}
+Bsq sq gnd V = step(V(dl,gnd) - 0.5, 0.002) * step(V(vcc,gnd) - vmin, 0.01)
+* 3. the open-drain output: linear (ron) for small voltages, limited to isc
+Bout out gnd I = V(sq,gnd) * V(out,gnd)/ron / (1 + pow(abs(V(out,gnd))/(ron*isc), 8))^0.125
+* inputs and supply
+Cinp inp gnd {cin}
+Cinm inm gnd {cin}
+Iq vcc gnd {iq}
+.ENDS
+
+* Part names, with the pin order of the usual packages.
+.SUBCKT LM393LV inp inm out vcc gnd
+X1 inp inm out vcc gnd COMP_OD
+.ENDS
+
+* Dual (LM393LV, SOIC-8 / VSSOP-8): OUT1 IN1- IN1+ GND IN2+ IN2- OUT2 V+
+.SUBCKT LM393LV_DUAL out1 inm1 inp1 gnd inp2 inm2 out2 vcc
+XA inp1 inm1 out1 vcc gnd COMP_OD
+XB inp2 inm2 out2 vcc gnd COMP_OD
+.ENDS
+
+* Quad (LM339LV, same family): OUT2 OUT1 V+ IN1- IN1+ IN2- IN2+ IN3- IN3+ IN4- IN4+ GND OUT4 OUT3
+.SUBCKT LM339LV_QUAD out2 out1 vcc inm1 inp1 inm2 inp2 inm3 inp3 inm4 inp4 gnd out4 out3
+XA inp1 inm1 out1 vcc gnd COMP_OD
+XB inp2 inm2 out2 vcc gnd COMP_OD
+XC inp3 inm3 out3 vcc gnd COMP_OD
+XD inp4 inm4 out4 vcc gnd COMP_OD
+.ENDS
