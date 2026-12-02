@@ -110,8 +110,9 @@ CF fb 0 1
 .end`);
 	const f = ac.x.map((c) => (typeof c === 'number' ? c : c.real));
 	const g = ac.v['v(out)'].map(mag);
-	const iu = g.findIndex((x) => x < 1);
-	const gbw = f[iu];
+	// gain x frequency at 100 kHz, on the -20 dB/decade slope (the second pole is far above)
+	const i100k = f.findIndex((x) => x >= 1e5);
+	const gbw = g[i100k] * f[i100k];
 	const dc = await run(`* swing, offset and short-circuit
 .include models/opamps.lib
 VCC vcc 0 5.5
@@ -127,9 +128,25 @@ X4 hi mid sc vcc 0 TLV9061
 VSC sc 0 0
 .op
 .end`);
+	const ss = await run(`* small-signal step and output drive, +-2.75 V like the datasheet figures
+.include models/opamps.lib
+VP vcc 0 2.75
+VN vee 0 -2.75
+VIN in 0 PWL(0 -50m 1u -50m 1.001u 50m 3u 50m)
+X1 in o1 o1 vcc vee TLV9061
+RL1 o1 0 10k
+CL1 o1 0 10p
+X2 p m o2 vcc vee TLV9061
+VPP p 0 1
+VMM m 0 0
+IL o2 0 20m
+.tran 1n 3u
+.end`);
 	return [
+		['small-signal overshoot (100 mV step, 10k, 10 pF, figure 6-23)', ((Math.max(...ss.v['v(o1)']) - 0.05) / 0.1) * 100, 8, 0.3, '%'],
+		['drop from the rail at 20 mA (figure 6-10)', (2.75 - ss.v['v(o2)'].at(-1)) * 1e3, 280, 0.2, 'mV'],
 		['slew rate (follower, 1 V to 4 V)', sr / 1e6, 6.5, 0.1, 'V/us'],
-		['gain-bandwidth (open loop gain = 1)', gbw / 1e6, 10, 0.1, 'MHz'],
+		['gain-bandwidth (gain x frequency at 100 kHz)', gbw / 1e6, 10, 0.1, 'MHz'],
 		['swing from V+ (5.5 V, 10k to mid)', (5.5 - dc.v['v(oh)'][0]) * 1e3, 20, 0.25, 'mV'],
 		['swing from V- (5.5 V, 10k to mid)', dc.v['v(ol)'][0] * 1e3, 20, 0.25, 'mV'],
 		['offset (follower)', (dc.v['v(o3)'][0] - 2.5) * 1e3, 0.3, 0.05, 'mV'],
@@ -263,6 +280,17 @@ I2 0 d2 0.1
 * VGS(th): gate tied to drain, 250 uA
 X3 d3 0 d3 SQ2348ES
 I3 0 d3 250u
+* saturation current, measured as the voltage across a 1 ohm sense resistor
+VS5 s5 0 4
+VG5 g5 0 3
+X9 g5 0 d5 SQ2348ES
+RI5 s5 d5 1m
+BI5 i5 0 V = (V(s5) - V(d5))/1m
+VS6 s6 0 -3
+VG6 g6 0 -3
+X10 g6 0 d6 Si2343CDS
+RI6 d6 s6 1m
+BI6 i6 0 V = (V(d6) - V(s6))/1m
 * body diode: 3.5 A from source to drain
 X4 0 0 d4 SQ2348ES
 I4 d4 0 3.5
@@ -283,11 +311,13 @@ I8 0 e4 3.3
 	return [
 		['SQ2348ES RDS(on) at VGS = 4.5 V', (v('d1') / 0.1) * 1e3, 26, 0.05, 'mohm'],
 		['SQ2348ES RDS(on) at VGS = 10 V', (v('d2') / 0.1) * 1e3, 20, 0.1, 'mohm'],
-		['SQ2348ES VGS(th) at 250 uA', v('d3'), 2.0, 0.1, 'V'],
+		['SQ2348ES VGS(th) at 250 uA', v('d3'), 2.0, 0.05, 'V'],
 		['SQ2348ES body diode at 3.5 A', -v('d4'), 0.8, 0.05, 'V'],
 		['Si2343CDS RDS(on) at VGS = -4.5 V', (-v('e1') / 0.1) * 1e3, 62, 0.05, 'mohm'],
 		['Si2343CDS RDS(on) at VGS = -10 V', (-v('e2') / 0.1) * 1e3, 37, 0.1, 'mohm'],
-		['Si2343CDS VGS(th) at -250 uA', v('e3'), -1.8, 0.1, 'V'],
+		['Si2343CDS VGS(th) at -250 uA (datasheet -1.2 to -2.5, middle)', v('e3'), -1.85, 0.05, 'V'],
+		['SQ2348ES ID at VGS = 3 V, VDS = 4 V', v('i5') , 2.5, 0.3, 'A'],
+		['Si2343CDS ID at VGS = -3 V, VDS = -3 V', v('i6'), 1.8, 0.3, 'A'],
 		['Si2343CDS body diode at 3.3 A', v('e4'), 0.8, 0.05, 'V'],
 	];
 });

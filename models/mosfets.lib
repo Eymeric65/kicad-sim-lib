@@ -1,43 +1,58 @@
 * kicad-sim-lib: MOSFETs
 * MIT License, see LICENSE.
 *
-* Small-signal power MOSFETs as a level 1 MOSFET plus what makes it look like the real part:
-* series resistance (so RDS(on) matches at two gate voltages), the three datasheet capacitances
-* (constant, taken at VDS = 15 V) and the body diode.
+* Small-signal power MOSFETs: a behavioural channel, plus series resistance, the three datasheet
+* capacitances (constant, taken at VDS = 15 V) and the body diode.
 *
-* Fitting: in the linear region RDS(on) = Rs + 1/(KP (VGS - VTO)). Two RDS(on) values from the
-* datasheet give KP and Rs. The body diode IS is set so VSD matches, series resistances included.
+* The channel, with vov the gate overdrive (VGS - vth, smoothed below threshold over sv):
+*   ID = k vov^2 tanh(VDS kp / (k vov)) (1 + lam |VDS|)
+* For a small VDS that's a resistor, 1 / (kp vov): it gives RDS(on). For a large VDS it's the
+* saturation current k vov^2. A level 1 MOSFET has one parameter for both, and these parts
+* saturate much earlier than their RDS(on) suggests: level 1 gave 19 A at VGS = 3 V instead of
+* 2.5 A. When VDS turns negative, drain and source swap, like in the real channel.
+*
+* Fitting: k and vth on the output characteristics (saturation current at VGS = 3 and 4 V),
+* kp and the series resistance on RDS(on) at 4.5 and 10 V, sv (the tail below threshold) on
+* VGS(th) at 250 uA, the body diode IS on VSD.
 * What it ignores: capacitances changing with voltage (so the gate charge plateau is wrong),
-* temperature, breakdown, subthreshold current.
+* temperature, breakdown.
 * Ports (SOT-23 order): g s d
 
 * Vishay SQ2348ES, N-channel 30 V (datasheet S21-1074 Rev. C):
-*   VGS(th) 2.0 V typ, RDS(on) 26 mohm typ at 4.5 V, about 20 mohm at 10 V (24 max)
+*   VGS(th) 2.0 V typ (1.5 to 2.5), RDS(on) 26 mohm typ at 4.5 V, about 20 mohm at 10 V
+*   ID about 2.5 A at VGS = 3 V and 19 A at 4 V (output characteristics, VDS = 4 V)
 *   Ciss 430 pF, Coss 100 pF, Crss 40 pF, VSD 0.8 V at 3.5 A
-.SUBCKT SQ2348ES g s d
-M1 di g si si NCH W=1 L=1
-RD d di 12.3m
+.SUBCKT SQ2348ES g s d params: vth=2.43 k=7.7 kp=58.5 sv=0.15 lam=0.08
+* (softplus, written so exp never overflows when the solver tries a large VGS)
+.func vov(vg) {uramp(vg - vth) + sv*ln(1 + exp(-abs(vg - vth)/sv))}
+.func ch(vg, vds) {k*vov(vg)*vov(vg)*tanh(vds*kp/(k*vov(vg)))*(1 + lam*abs(vds))}
+* the gate is referred to whichever of drain and source is lower
+Bch di si I = ch(V(di,si) >= 0 ? V(g,si) : V(g,di), V(di,si))
+RD d di 12.7m
 RS si s 5m
 CGS g si 390p
 CGD g di 40p
 CDS di si 60p
 DB si di DBODY
-.MODEL NCH NMOS (LEVEL=1 VTO=2.0 KP=45.8 LAMBDA=0.01)
 .MODEL DBODY D (IS=1.35e-12 N=1 CJO=0)
 .ENDS
 
 * Vishay Si2343CDS, P-channel 30 V (datasheet 65474 Rev. B):
-*   VGS(th) -1.2 to -2.5 V (-1.8 V used), RDS(on) 62 mohm typ at -4.5 V, 45 mohm max at -10 V
+*   VGS(th) -1.2 to -2.5 V, RDS(on) 62 mohm typ at -4.5 V, 45 mohm max at -10 V
 *   (about 37 mohm typ, same typ/max ratio as at -4.5 V)
+*   ID about -1.8 A at VGS = -3 V and -11 A at -4 V (output characteristics, VDS = -3 V)
 *   Ciss 590 pF, Coss 115 pF, Crss 93 pF, VSD -0.8 V at -3.3 A
-.SUBCKT Si2343CDS g s d
-M1 di g si si PCH W=1 L=1
-RD d di 15m
+* Same channel as above, with every voltage and current reversed.
+.SUBCKT Si2343CDS g s d params: vth=2.32 k=3.9 kp=13.1 sv=0.15 lam=0.07
+* (softplus, written so exp never overflows when the solver tries a large VGS)
+.func vov(vg) {uramp(vg - vth) + sv*ln(1 + exp(-abs(vg - vth)/sv))}
+.func ch(vg, vds) {k*vov(vg)*vov(vg)*tanh(vds*kp/(k*vov(vg)))*(1 + lam*abs(vds))}
+Bch si di I = ch(V(si,di) >= 0 ? V(si,g) : V(di,g), V(si,di))
+RD d di 16.8m
 RS si s 10.2m
 CGS g si 497p
 CGD g di 93p
 CDS di si 22p
 DB di si DBODY
-.MODEL PCH PMOS (LEVEL=1 VTO=-1.8 KP=10.06 LAMBDA=0.01)
 .MODEL DBODY D (IS=2.97e-12 N=1 CJO=0)
 .ENDS

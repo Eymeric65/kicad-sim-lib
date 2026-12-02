@@ -9,23 +9,31 @@
 *   node 1 a resistor and a capacitor: the DC gain (gm * R1) and the dominant pole,
 *          gm / (2 pi C1) is the gain-bandwidth product
 *   node 1 is held between the rails (minus vswing) by a stiff clamp, so the op-amp recovers
-*          quickly from saturation; then the output resistor, limited to isc
+*          quickly from saturation
+*   node 2 a second pole, placed so the phase margin at unity gain is pm (55 degrees): a
+*          follower overshoots a little, like the real one
+*   then the output resistor, limited to isc
 *
 * What it models
+*   - phase margin (55 degrees at unity gain, one extra pole)
 *   - offset (vos), open-loop gain (aol, 120 dB, the datasheet says 130 dB: rounded down so the
 *     simulator stays happy), gain-bandwidth (10 MHz), slew rate (6.5 V/us)
-*   - rail-to-rail output (20 mV from the rails), output resistance, short-circuit current (50 mA)
+*   - rail-to-rail output (20 mV from the rails), output resistance (13 ohm: 0.28 V from the
+*     rail at 20 mA, figure 6-10), short-circuit current (50 mA)
 *   - input capacitance, quiescent current
 * What it ignores
-*   - the second pole: phase margin is 90 degrees here, 55 in the datasheet. Unity-gain stability
-*     with a big capacitive load is better here than in real life.
+*   - the open-loop output impedance: the real one is about 95 ohm at high frequency (figure
+*     6-22), here it's the 13 ohm of the output drive. So a big capacitive load rings less than in
+*     real life: 11 % overshoot at 100 pF here, 32 % in figure 6-23 (8 % at 10 pF, like here).
 *   - noise, CMRR, PSRR, temperature, the supply current going through the output
 *
 * Ports: inp inm out vcc vee
 .SUBCKT OPAMP_RRIO inp inm out vcc vee params: vos=0.3m aol=1e6 gbw=10meg sr=6.5e6 c1=1n
-+ vswing=20m rout=25 isc=50m iq=538u cin=4p
++ vswing=20m rout=13 isc=50m iq=538u cin=4p pm=55
 .param gm = {2*3.14159265*gbw*c1}
 .param imax = {sr*c1}
+* second pole: at gbw tan(pm), the phase left at the unity-gain frequency is pm
+.param tau2 = {1/(2*3.14159265*gbw*tan(pm*3.14159265/180))}
 Bmid mid 0 V = (V(vcc,0) + V(vee,0))/2
 * input stage and dominant pole
 Bgm mid n1 I = imax * tanh(gm*(V(inp,inm) + vos)/imax)
@@ -34,8 +42,12 @@ C1 n1 mid {c1}
 * clamp node 1 between the rails (uramp, not min/max: ngspice gives min/max no derivative,
 * which kills the AC analysis)
 Bcl n1 mid I = uramp(V(n1,0) - V(vcc,0) + vswing) - uramp(V(vee,0) + vswing - V(n1,0))
+* second pole (a buffered RC, so it doesn't load node 1)
+Bb nb 0 V = V(n1,0)
+Rp nb n2 1k
+Cp n2 0 {tau2/1k}
 * output: a resistor with a current limit
-Bout 0 out I = isc * tanh((V(n1,0) - V(out,0))/(rout*isc))
+Bout 0 out I = isc * tanh((V(n2,0) - V(out,0))/(rout*isc))
 * inputs and supply
 Cinp inp vee {cin}
 Cinm inm vee {cin}
