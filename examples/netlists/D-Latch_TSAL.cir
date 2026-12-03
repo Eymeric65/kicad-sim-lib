@@ -1,0 +1,23 @@
+.title KiCad schematic
+.include models/comparators.lib
+.include models/logic.lib
+.include models/mosfets.lib
+R8 0 Net-_Q1-Pad3_ 1k
+XQ1 Net-_Q1-Pad1_ /dis2 Net-_Q1-Pad3_ Si2343CDS
+R9 +5V Net-_Q1-Pad1_ 10k
+XQ2 Net-_Q1-Pad1_ /dis1 Net-_Q1-Pad3_ Si2343CDS
+R6 0 /mid 100k
+C1 0 /dis1 2.2u
+R7 0 +5V 1mega
+C2 0 /dis2 1u
+XCP1 /PRE /mid /dis1 0 /dis2 /mid /CLR +5V LM393LV_DUAL
+R4 /dis2 +5V 500k
+R1 /CLR +5V 5k
+R5 /mid +5V 100k
+R2 /PRE +5V 5k
+V1 +5V 0 PWL( 0 0 0.5 0 0.6 5 1.7 5 1.8 0 3.5 0 3.6 5 ) 
+V2 /trigg 0 PWL( 0 0 0.5 0 0.6 5 1.5 5 1.6 0 ) 
+R3 /dis1 +5V 500k
+XDL1 /CLR 0 /trigg /PRE /out unconnected-_DL1-1_Q-Pad6_ 0 unconnected-_DL1-2_Q-Pad8_ unconnected-_DL1-2Q-Pad9_ 0 0 0 0 +5V SN74HCS72
+.tran 50m 8 0
+.end

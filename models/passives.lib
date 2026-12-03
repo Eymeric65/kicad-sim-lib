@@ -1,0 +1,21 @@
+* kicad-sim-lib: passives
+* MIT License, see LICENSE.
+
+**************************************************************************************************
+* TRIMMER: a potentiometer or trimmer (made for the Bourns 3296 during the EPSA 2023 season)
+*
+* Two parameters:
+*   Rtot  the total resistance
+*   Part  where the wiper is: 1 = wiper on CW (0 ohm between CW and Wiper, Rtot between CCW and
+*         Wiper), 0 = wiper on CCW
+* Both ends are clamped to 1 mohm, so Part = 0 or 1 doesn't make a 0 ohm resistor.
+**************************************************************************************************
+.SUBCKT TRIMMER CCW Wiper CW params: Rtot=10k Part=0.5
+R1 CCW Wiper {max(Rtot*Part, 1m)}
+R2 CW Wiper {max(Rtot*(1-Part), 1m)}
+.ENDS
+
+* The old name, kept so schematics made with the 2023 library still find it.
+.SUBCKT VARYSTOR CCW Wiper CW params: Rtot=10k Part=0.5
+X1 CCW Wiper CW TRIMMER Rtot={Rtot} Part={Part}
+.ENDS

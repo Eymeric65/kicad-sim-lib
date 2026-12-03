@@ -7,4 +7,4 @@ fp-info-cache
 _autosave-*
 *.bak
 node_modules/
-.figures-*/
+compare/out/

@@ -1,0 +1,76 @@
+* kicad-sim-lib: op-amps
+* MIT License, see LICENSE.
+*
+* OPAMP_RRIO: a rail-to-rail input/output op-amp, written from the TI TLV9062 datasheet
+* (SBOS839N, typical values at 5 V, 25 C).
+*
+* The classic two-node macro-model:
+*   input  a transconductance gm, limited to imax: this limit is the slew rate (imax / C1)
+*   node 1 a resistor and a capacitor: the DC gain (gm * R1) and the dominant pole,
+*          gm / (2 pi C1) is the gain-bandwidth product
+*   node 1 is held between the rails (minus vswing) by a stiff clamp, so the op-amp recovers
+*          quickly from saturation
+*   node 2 a second pole, placed so the phase margin at unity gain is pm (55 degrees): a
+*          follower overshoots a little, like the real one
+*   then the output resistor, limited to isc
+*
+* What it models
+*   - phase margin (55 degrees at unity gain, one extra pole)
+*   - offset (vos), open-loop gain (aol, 120 dB, the datasheet says 130 dB: rounded down so the
+*     simulator stays happy), gain-bandwidth (10 MHz), slew rate (6.5 V/us)
+*   - rail-to-rail output (20 mV from the rails), output resistance (13 ohm: 0.28 V from the
+*     rail at 20 mA, figure 6-10), short-circuit current (50 mA)
+*   - input capacitance, quiescent current
+* What it ignores
+*   - the open-loop output impedance: the real one is about 95 ohm at high frequency (figure
+*     6-22), here it's the 13 ohm of the output drive. So a big capacitive load rings less than in
+*     real life: 11 % overshoot at 100 pF here, 32 % in figure 6-23 (8 % at 10 pF, like here).
+*   - noise, CMRR, PSRR, temperature, the supply current going through the output
+*
+* Ports: inp inm out vcc vee
+.SUBCKT OPAMP_RRIO inp inm out vcc vee params: vos=0.3m aol=1e6 gbw=10meg sr=6.5e6 c1=1n
++ vswing=20m rout=13 isc=50m iq=538u cin=4p pm=55
+.param gm = {2*3.14159265*gbw*c1}
+.param imax = {sr*c1}
+* second pole: at gbw tan(pm), the phase left at the unity-gain frequency is pm
+.param tau2 = {1/(2*3.14159265*gbw*tan(pm*3.14159265/180))}
+Bmid mid 0 V = (V(vcc,0) + V(vee,0))/2
+* input stage and dominant pole
+Bgm mid n1 I = imax * tanh(gm*(V(inp,inm) + vos)/imax)
+R1 n1 mid {aol/gm}
+C1 n1 mid {c1}
+* clamp node 1 between the rails (uramp, not min/max: ngspice gives min/max no derivative,
+* which kills the AC analysis)
+Bcl n1 mid I = uramp(V(n1,0) - V(vcc,0) + vswing) - uramp(V(vee,0) + vswing - V(n1,0))
+* second pole (a buffered RC, so it doesn't load node 1)
+Bb nb 0 V = V(n1,0)
+Rp nb n2 1k
+Cp n2 0 {tau2/1k}
+* output: a resistor with a current limit
+Bout 0 out I = isc * tanh((V(n2,0) - V(out,0))/(rout*isc))
+* inputs and supply
+Cinp inp vee {cin}
+Cinm inm vee {cin}
+Iq vcc vee {iq}
+.ENDS
+
+* Part names, with the pin order of the usual packages.
+* Single (TLV9061, SOT-23-5): IN+ V- IN- OUT V+ is the KiCad "Opamp" symbol order, so the
+* ports are named, not ordered.
+.SUBCKT TLV9061 inp inm out vcc vee
+X1 inp inm out vcc vee OPAMP_RRIO
+.ENDS
+
+* Dual (TLV9062, SOIC-8): OUT1 IN1- IN1+ V- IN2+ IN2- OUT2 V+
+.SUBCKT TLV9062 out1 inm1 inp1 vee inp2 inm2 out2 vcc
+XA inp1 inm1 out1 vcc vee OPAMP_RRIO
+XB inp2 inm2 out2 vcc vee OPAMP_RRIO
+.ENDS
+
+* Quad (TLV9064, SOIC-14): OUT1 IN1- IN1+ V+ IN2+ IN2- OUT2 OUT3 IN3- IN3+ V- IN4+ IN4- OUT4
+.SUBCKT TLV9064 out1 inm1 inp1 vcc inp2 inm2 out2 out3 inm3 inp3 vee inp4 inm4 out4
+XA inp1 inm1 out1 vcc vee OPAMP_RRIO
+XB inp2 inm2 out2 vcc vee OPAMP_RRIO
+XC inp3 inm3 out3 vcc vee OPAMP_RRIO
+XD inp4 inm4 out4 vcc vee OPAMP_RRIO
+.ENDS

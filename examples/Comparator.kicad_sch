@@ -3,19 +3,17 @@
 	(generator "eeschema")
 	(generator_version "8.0")
 	(uuid "da7d0887-8b86-4d82-9f15-b294c3b81666")
-	(paper "A5")
-	(title_block
-		(title "Simulation SCS")
-		(date "2024-01-28")
-		(company "Eymeric Chauchat")
-	)
+	(paper "A4")
 	(lib_symbols
-		(symbol "Basic_SPICE:Comparator_Dual"
+		(symbol "Basic_SPICE:Comparator"
+			(pin_names
+				(offset 0.254)
+			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "CP"
-				(at 7.62 -2.54 0)
+				(at 2.54 2.54 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -23,8 +21,8 @@
 					(justify left)
 				)
 			)
-			(property "Value" "Comparator_Dual"
-				(at 10.16 -3.81 0)
+			(property "Value" "Comparator"
+				(at 13.97 -5.08 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -33,8 +31,8 @@
 					(hide yes)
 				)
 			)
-			(property "Footprint" "Package_SO:TSSOP-8_4.4x3mm_P0.65mm"
-				(at -1.27 -16.51 0)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-353_SC-70-5"
+				(at 35.56 -15.24 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -42,8 +40,8 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/gpn/lmv339"
-				(at 16.51 -11.43 0)
+			(property "Datasheet" "https://www.ti.com/lit/gpn/lmv393-n"
+				(at 29.21 -12.7 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -51,7 +49,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Dual comparator"
+			(property "Description" "Comparator, single, node sequence=1:+ 2:- 3:OUT 4:V+ 5:V-"
 				(at 0 0 0)
 				(effects
 					(font
@@ -61,7 +59,7 @@
 				)
 			)
 			(property "Manufacturer_Name" "Texas Instruments"
-				(at -2.54 -8.89 0)
+				(at 10.16 -10.16 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -70,8 +68,8 @@
 					(hide yes)
 				)
 			)
-			(property "Manufacturer_Part_Number" "LMV393IPWR"
-				(at -2.54 -13.97 0)
+			(property "Manufacturer_Part_Number" "LMV331M7/NOPB"
+				(at 8.89 -21.59 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -80,8 +78,8 @@
 					(hide yes)
 				)
 			)
-			(property "Mouser Part Number" "595-LMV393IPWR"
-				(at -1.27 -19.05 0)
+			(property "Mouser Part Number" "926-LMV331M7/NOPB"
+				(at 8.89 -19.05 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -90,8 +88,8 @@
 					(hide yes)
 				)
 			)
-			(property "Sim.Library" "${SP_BASIC}\\Comp_lm393lv.lib"
-				(at -34.29 8.89 0)
+			(property "Sim.Library" "../models/comparators.lib"
+				(at -33.02 10.16 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -99,8 +97,8 @@
 					(hide yes)
 				)
 			)
-			(property "Sim.Name" "LM393LV_Dual"
-				(at -43.18 6.35 0)
+			(property "Sim.Name" "LM393LV"
+				(at -43.18 7.62 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -109,7 +107,7 @@
 				)
 			)
 			(property "Sim.Device" "SUBCKT"
-				(at -46.99 2.54 0)
+				(at -43.18 5.08 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -117,8 +115,8 @@
 					(hide yes)
 				)
 			)
-			(property "Sim.Pins" "1=OUT1 2=IN1- 3=IN1+ 4=GND 5=IN2+ 6=IN2- 7=OUT2 8=V+"
-				(at -17.78 11.43 0)
+			(property "Sim.Pins" "1=inp 2=gnd 3=inm 4=out 5=vcc"
+				(at -29.21 12.7 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -126,15 +124,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_locked" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* MSOP*3x3mm*P0.65mm* SSOP*2.95x2.8mm*P0.65mm* TSSOP*3x3mm*P0.65mm* VSSOP*P0.5mm* TO?99*"
+			(property "ki_keywords" "simulation"
 				(at 0 0 0)
 				(effects
 					(font
@@ -143,10 +133,19 @@
 					(hide yes)
 				)
 			)
-			(symbol "Comparator_Dual_1_1"
+			(property "ki_fp_filters" "*SC?70*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Comparator_0_1"
 				(polyline
 					(pts
-						(xy 0 3.81) (xy 0 -3.81) (xy 7.62 0) (xy 0 3.81)
+						(xy 5.08 0) (xy -2.54 3.81) (xy -2.54 -3.81) (xy 5.08 0)
 					)
 					(stroke
 						(width 0.254)
@@ -156,10 +155,12 @@
 						(type background)
 					)
 				)
-				(pin open_collector line
-					(at 10.16 0 180)
+			)
+			(symbol "Comparator_1_1"
+				(pin input line
+					(at -5.08 1.27 0)
 					(length 2.54)
-					(name "~"
+					(name "+"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -174,13 +175,13 @@
 						)
 					)
 				)
-				(pin input line
-					(at -2.54 -1.27 0)
-					(length 2.54)
-					(name "-"
+				(pin power_in line
+					(at 0 -6.35 90)
+					(length 3.81)
+					(name "V-"
 						(effects
 							(font
-								(size 1.27 1.27)
+								(size 1 1)
 							)
 						)
 					)
@@ -193,9 +194,9 @@
 					)
 				)
 				(pin input line
-					(at -2.54 1.27 0)
+					(at -5.08 -1.27 0)
 					(length 2.54)
-					(name "+"
+					(name "-"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -210,83 +211,13 @@
 						)
 					)
 				)
-			)
-			(symbol "Comparator_Dual_2_1"
-				(polyline
-					(pts
-						(xy 0 3.81) (xy 7.62 0) (xy 0 -3.81) (xy 0 3.81)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -2.54 1.27 0)
-					(length 2.54)
-					(name "+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -2.54 -1.27 0)
-					(length 2.54)
-					(name "-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin open_collector line
-					(at 10.16 0 180)
+					(at 7.62 0 180)
 					(length 2.54)
 					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "Comparator_Dual_3_1"
-				(pin power_in line
-					(at 0 -6.35 90)
-					(length 3.81)
-					(name "V-"
-						(effects
-							(font
-								(size 1 1)
 							)
 						)
 					)
@@ -308,7 +239,7 @@
 							)
 						)
 					)
-					(number "8"
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -326,7 +257,7 @@
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "R"
-				(at 25.4 5.08 0)
+				(at 3.048 1.524 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -335,12 +266,11 @@
 				)
 			)
 			(property "Value" "10"
-				(at 3.81 -1.905 0)
+				(at 3.937 -1.651 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
 			(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
@@ -443,7 +373,7 @@
 				)
 			)
 			(property "Render Name" "Résistance"
-				(at 5.08 3.175 0)
+				(at 30.48 7.239 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -454,7 +384,7 @@
 			(symbol "Resistors  RK73H2BLTDD2152F_0_1"
 				(polyline
 					(pts
-						(xy 2.54 0.635) (xy 7.62 0.635) (xy 7.62 -0.635) (xy 2.54 -0.635) (xy 2.54 0.635)
+						(xy 1.905 0.635) (xy 5.715 0.635) (xy 5.715 -0.635) (xy 1.905 -0.635) (xy 1.905 0.635)
 					)
 					(stroke
 						(width 0.1524)
@@ -468,7 +398,7 @@
 			(symbol "Resistors  RK73H2BLTDD2152F_1_0"
 				(pin passive line
 					(at 0 0 0)
-					(length 2.54)
+					(length 1.905)
 					(name "~"
 						(effects
 							(font
@@ -485,12 +415,12 @@
 					)
 				)
 				(pin passive line
-					(at 10.16 0 180)
-					(length 2.54)
+					(at 7.62 0 180)
+					(length 1.905)
 					(name "~"
 						(effects
 							(font
-								(size 1.27 1.27)
+								(size 1.905 1.905)
 							)
 						)
 					)
@@ -924,66 +854,44 @@
 		(uuid "182ee53e-407c-4cdd-a68b-74cf82c540a3")
 	)
 	(junction
-		(at 134.62 71.12)
+		(at 132.08 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "248d8e03-c01e-4c74-8735-a5ceccfb88ca")
-	)
-	(junction
-		(at 93.98 71.12)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "33286c7f-dda7-4378-99cb-3d20773fb77b")
-	)
-	(junction
-		(at 134.62 80.01)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9aab2971-8b75-4b4a-ae72-2dff3ac8345f")
+		(uuid "1868367d-c37e-43e1-a1d8-fd5b156aec95")
 	)
 	(wire
 		(pts
-			(xy 144.78 77.47) (xy 144.78 78.74)
+			(xy 129.54 71.12) (xy 132.08 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "00ca7979-f9f5-4c82-970c-b132d29abe75")
+		(uuid "023e7249-a0c5-4bbb-9bf0-3f3237bbfda6")
 	)
 	(wire
 		(pts
-			(xy 134.62 80.01) (xy 134.62 71.12)
+			(xy 132.08 69.85) (xy 132.08 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0a5b9a83-7353-45b6-ab81-881ce765433f")
+		(uuid "16d53caa-5559-43c3-868a-3fc4cd51faa8")
 	)
 	(wire
 		(pts
-			(xy 134.62 71.12) (xy 130.81 71.12)
+			(xy 132.08 58.42) (xy 132.08 62.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1e206410-dc76-4261-a98b-801291edc6cd")
+		(uuid "1aac192d-a2d1-4bf1-9a34-becc39d6a50f")
 	)
 	(wire
 		(pts
-			(xy 93.98 82.55) (xy 93.98 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2dacd10e-aefe-4e74-bd6c-3c5327c5cbf5")
-	)
-	(wire
-		(pts
-			(xy 72.39 72.39) (xy 72.39 73.66)
+			(xy 82.55 49.53) (xy 82.55 50.8)
 		)
 		(stroke
 			(width 0)
@@ -993,23 +901,23 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 71.12) (xy 104.14 72.39)
+			(xy 115.57 69.85) (xy 116.84 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "328177fb-66f1-43bd-bd1b-8a5f7773e9fd")
+	)
+	(wire
+		(pts
+			(xy 104.14 71.12) (xy 104.14 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "341164f6-5473-48ee-8eb0-1e31882ac8a3")
-	)
-	(wire
-		(pts
-			(xy 116.84 78.74) (xy 118.11 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "36ac2457-d6ef-4511-b407-698e62d17d09")
 	)
 	(wire
 		(pts
@@ -1023,17 +931,7 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 63.5) (xy 144.78 64.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "54f4c88c-5b79-4922-8dca-3f9c1576ec17")
-	)
-	(wire
-		(pts
-			(xy 72.39 83.82) (xy 72.39 85.09)
+			(xy 82.55 60.96) (xy 82.55 62.23)
 		)
 		(stroke
 			(width 0)
@@ -1043,53 +941,23 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 81.28) (xy 134.62 80.01)
+			(xy 115.57 72.39) (xy 116.84 72.39)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "623800fe-70f3-4973-ab31-8d6c3f081b06")
+		(uuid "746f81eb-a76f-4720-9df4-152d5c61854f")
 	)
 	(wire
 		(pts
-			(xy 135.89 81.28) (xy 134.62 81.28)
+			(xy 121.92 77.47) (xy 121.92 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "65aa53a5-869c-4bbd-8000-6a53aeb769c2")
-	)
-	(wire
-		(pts
-			(xy 134.62 58.42) (xy 134.62 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6df447c8-bc47-4eb0-bbf1-e57114289b1b")
-	)
-	(wire
-		(pts
-			(xy 134.62 69.85) (xy 134.62 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7a0e87ee-40ea-4bb9-9148-e35fa637e9fe")
-	)
-	(wire
-		(pts
-			(xy 130.81 80.01) (xy 134.62 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7adb16ac-d0e0-41fe-9e64-b706fb7cb570")
+		(uuid "7a036612-63b7-4c5f-bd0b-1536b62d1369")
 	)
 	(wire
 		(pts
@@ -1103,27 +971,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 69.85) (xy 118.11 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8fa1dee6-77f4-4ca3-8646-7f86352f12da")
-	)
-	(wire
-		(pts
-			(xy 116.84 81.28) (xy 118.11 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "98a7aafa-d861-4faf-9659-3008f7fdb15a")
-	)
-	(wire
-		(pts
-			(xy 72.39 55.88) (xy 72.39 57.15)
+			(xy 82.55 72.39) (xy 82.55 73.66)
 		)
 		(stroke
 			(width 0)
@@ -1133,33 +981,23 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 58.42) (xy 93.98 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bc1dfba1-90d1-4bb1-9c56-b8209982ba68")
-	)
-	(wire
-		(pts
-			(xy 93.98 71.12) (xy 93.98 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dc93e223-b2d5-4fad-baed-0a6fd2bbfeb2")
-	)
-	(wire
-		(pts
-			(xy 72.39 67.31) (xy 72.39 68.58)
+			(xy 82.55 83.82) (xy 82.55 85.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "e31011bb-432e-4b21-bebc-c8643191e51a")
+	)
+	(wire
+		(pts
+			(xy 121.92 63.5) (xy 121.92 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e554286f-b64e-4d76-b56d-74dbb310415c")
 	)
 	(wire
 		(pts
@@ -1173,37 +1011,17 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 69.85) (xy 93.98 71.12)
+			(xy 132.08 71.12) (xy 133.35 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "eefd3684-0dad-4e22-b628-c672f17fcb75")
+		(uuid "f567c6c2-2745-48fe-a0c0-0777c6507e57")
 	)
 	(wire
 		(pts
-			(xy 93.98 71.12) (xy 96.52 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f2f63145-0984-4dde-91a5-2d1b1ff4a46f")
-	)
-	(wire
-		(pts
-			(xy 116.84 72.39) (xy 118.11 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fb18eee4-da29-43d5-b269-a4c6fb73b88e")
-	)
-	(wire
-		(pts
-			(xy 104.14 58.42) (xy 104.14 59.69)
+			(xy 104.14 58.42) (xy 104.14 62.23)
 		)
 		(stroke
 			(width 0)
@@ -1212,7 +1030,7 @@
 		(uuid "fc1b1433-9acc-4976-9ea1-6fde2eefc849")
 	)
 	(label "in"
-		(at 116.84 78.74 180)
+		(at 115.57 69.85 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1220,43 +1038,10 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "14a07e9a-4467-4520-9ca6-a1b179f095c9")
-	)
-	(label "4.25"
-		(at 116.84 69.85 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "20c05333-b3ea-4a99-8248-143d5dacde9d")
-	)
-	(label "out"
-		(at 135.89 81.28 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "59b29da6-e704-4cbe-9bd9-c8a1ea14eb9e")
-	)
-	(label "0.75"
-		(at 116.84 81.28 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6231a903-81a4-4310-a86d-318b06c205f7")
+		(uuid "10c08042-8d95-4e4f-89d0-330e9851d7c1")
 	)
 	(label "in"
-		(at 72.39 72.39 90)
+		(at 82.55 49.53 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1266,7 +1051,18 @@
 		)
 		(uuid "6f27a3dd-28c2-4a1e-a4ac-958f9ce594b3")
 	)
-	(label "4.25"
+	(label "out"
+		(at 133.35 71.12 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "89b3d866-7b53-4cf2-afa7-21dc588ed0b8")
+	)
+	(label "2.5"
 		(at 106.68 71.12 0)
 		(fields_autoplaced yes)
 		(effects
@@ -1277,19 +1073,8 @@
 		)
 		(uuid "a4933112-4e36-4af7-9b19-6ccc0845fd3f")
 	)
-	(label "0.75"
-		(at 96.52 71.12 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bf7fd718-158c-48d5-b417-c50d9275fbf1")
-	)
-	(label "in"
-		(at 116.84 72.39 180)
+	(label "2.5"
+		(at 115.57 72.39 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1297,162 +1082,11 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e8d8b2ee-1f7f-4dc9-b8ca-906f35e5227c")
-	)
-	(symbol
-		(lib_id "Basic_SPICE:Resistors  RK73H2BLTDD2152F")
-		(at 93.98 69.85 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "0fed97fb-81f1-4e18-8d75-0e6d1d0d35d5")
-		(property "Reference" "R1"
-			(at 96.52 63.5 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "82k"
-			(at 96.52 66.04 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 93.98 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.koaspeer.com/catimages/Products/RK73H/RK73H.pdf"
-			(at 96.52 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Description" "Thick Film Resistors - SMD"
-			(at 99.06 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" "1=+ 2=-"
-			(at 91.44 39.624 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" "R"
-			(at 88.9 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Height" "0.7"
-			(at 101.6 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Name" "KOA Speer"
-			(at 104.14 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Part_Number" "RK73H2BLTDD2152F"
-			(at 106.68 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Mouser Part Number" "N/A"
-			(at 109.22 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/KOA-Speer/RK73H2BLTDD2152F?qs=WeIALVmW3zmyxMFsjVzMRw%3D%3D"
-			(at 111.76 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Render Name" "Résistance"
-			(at 91.44 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "0afad7aa-cd06-4988-ba9f-b6368d21d523")
-		)
-		(pin "2"
-			(uuid "31234757-1b21-4e7d-b394-df19bda64c0d")
-		)
-		(instances
-			(project "SCS_Dual_comparator"
-				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "fd347beb-abb1-44e6-a96d-8683768bc23d")
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:BSOURCE")
-		(at 72.39 62.23 0)
+		(at 82.55 78.74 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1460,8 +1094,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "30b812ac-5f6b-4437-b408-513e7fd82095")
-		(property "Reference" "B1"
-			(at 76.2 58.674 0)
+		(property "Reference" "B2"
+			(at 86.36 75.184 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1470,7 +1104,7 @@
 			)
 		)
 		(property "Value" "BSOURCE"
-			(at 76.2 61.214 0)
+			(at 86.36 77.724 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1479,7 +1113,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 72.39 62.23 0)
+			(at 82.55 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1488,7 +1122,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs.html"
-			(at 72.39 78.74 0)
+			(at 82.55 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1497,7 +1131,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 72.39 62.23 0)
+			(at 82.55 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1506,7 +1140,7 @@
 			)
 		)
 		(property "Sim.Device" "V"
-			(at 72.39 62.23 0)
+			(at 82.55 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1515,7 +1149,7 @@
 			)
 		)
 		(property "Sim.Type" "DC"
-			(at 72.39 62.23 0)
+			(at 82.55 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1524,7 +1158,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=+ 2=-"
-			(at 72.39 62.23 0)
+			(at 82.55 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1533,7 +1167,7 @@
 			)
 		)
 		(property "Sim.Params" "dc=5"
-			(at 76.2 63.754 0)
+			(at 86.36 80.264 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1542,49 +1176,31 @@
 			)
 		)
 		(pin "1"
-			(uuid "b62e80b6-acde-4502-958d-1c7a93cc9c79")
+			(uuid "f6a30d35-2448-4e3f-bd9a-b2c6e839cee8")
 		)
 		(pin "2"
-			(uuid "77b319a9-3e92-47bb-8eb0-e2cd85747e54")
+			(uuid "f14652ad-a9de-442b-9103-baf3208ae777")
 		)
 		(instances
-			(project "SCS_Dual_comparator"
+			(project "Comparator"
 				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "B1")
+					(reference "B2")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Basic_SPICE:Comparator_Dual")
-		(at 144.78 71.12 0)
-		(unit 3)
+		(lib_id "Simulation_SPICE:0")
+		(at 121.92 78.74 0)
+		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "45c6377e-f79d-4157-99bc-9ee2840f0654")
-		(property "Reference" "CP1"
-			(at 146.05 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Comparator_Dual"
-			(at 115.57 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_SO:TSSOP-8_4.4x3mm_P0.65mm"
-			(at 143.51 87.63 0)
+		(uuid "3a25903c-fc0a-49fd-a826-ff6a87916456")
+		(property "Reference" "#GND01"
+			(at 121.92 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1592,8 +1208,25 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/lmv339"
-			(at 161.29 82.55 0)
+		(property "Value" "0"
+			(at 123.19 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 121.92 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1602,73 +1235,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 144.78 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Name" "Texas Instruments"
-			(at 142.24 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Part_Number" "LMV393IPWR"
-			(at 142.24 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Mouser Part Number" "595-LMV393IPWR"
-			(at 143.51 90.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Sim.Library" "${SP_BASIC}\\Comp_lm393lv.lib"
-			(at 110.49 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Name" "LM393LV_Dual"
-			(at 101.6 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" "SUBCKT"
-			(at 97.79 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" "1=OUT1 2=IN1- 3=IN1+ 4=GND 5=IN2+ 6=IN2- 7=OUT2 8=V+"
-			(at 127 59.69 0)
+			(at 121.92 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1677,41 +1244,20 @@
 			)
 		)
 		(pin "1"
-			(uuid "bb0aeddb-acfe-490c-af8a-d034614dc668")
-		)
-		(pin "2"
-			(uuid "a37c8a95-5f6d-4828-838c-87e885a58c76")
-		)
-		(pin "3"
-			(uuid "6e606379-a260-40e4-9605-9bc5a2e72b6a")
-		)
-		(pin "5"
-			(uuid "e4c7fcd7-7872-4a34-8f55-c37bf43dd157")
-		)
-		(pin "6"
-			(uuid "d41d3201-f15e-4a4c-a7fb-efd91e47ec19")
-		)
-		(pin "7"
-			(uuid "47c00bd2-bf5d-4d81-a277-2f1e452a6f17")
-		)
-		(pin "4"
-			(uuid "8f27af0e-9739-44eb-b0c9-d9126db0d51d")
-		)
-		(pin "8"
-			(uuid "20c18035-cf43-4aaf-9041-56c00cf566c7")
+			(uuid "9554d9f3-0e24-46d1-8bcc-45478f04ac12")
 		)
 		(instances
-			(project "SCS_Dual_comparator"
+			(project "Comparator"
 				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "CP1")
-					(unit 3)
+					(reference "#GND01")
+					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 72.39 55.88 0)
+		(at 82.55 72.39 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1720,7 +1266,7 @@
 		(fields_autoplaced yes)
 		(uuid "4a2a80d8-fe7c-475b-abca-d075990d3568")
 		(property "Reference" "#PWR01"
-			(at 72.39 59.69 0)
+			(at 82.55 76.2 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1729,7 +1275,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 72.39 50.8 0)
+			(at 82.55 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1737,7 +1283,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 72.39 55.88 0)
+			(at 82.55 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1746,7 +1292,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 72.39 55.88 0)
+			(at 82.55 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1755,7 +1301,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 72.39 55.88 0)
+			(at 82.55 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1767,7 +1313,7 @@
 			(uuid "f583313d-bc1f-4321-ae96-a8218685c5c8")
 		)
 		(instances
-			(project "SCS_Dual_comparator"
+			(project "Comparator"
 				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
 					(reference "#PWR01")
 					(unit 1)
@@ -1777,15 +1323,16 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:BSOURCE")
-		(at 72.39 78.74 0)
+		(at 82.55 55.88 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(fields_autoplaced yes)
 		(uuid "4dafa17c-44d1-4255-a7ca-7ca861d1e27d")
-		(property "Reference" "B2"
-			(at 76.2 75.184 0)
+		(property "Reference" "B3"
+			(at 86.36 52.324 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1794,7 +1341,7 @@
 			)
 		)
 		(property "Value" "BSOURCE"
-			(at 76.2 77.724 0)
+			(at 86.36 54.864 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1803,7 +1350,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 72.39 78.74 0)
+			(at 82.55 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1812,7 +1359,7 @@
 			)
 		)
 		(property "Datasheet" "https://ngspice.sourceforge.io/docs.html"
-			(at 72.39 95.25 0)
+			(at 82.55 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1821,7 +1368,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 72.39 78.74 0)
+			(at 82.55 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1830,7 +1377,7 @@
 			)
 		)
 		(property "Sim.Device" "V"
-			(at 72.39 78.74 0)
+			(at 82.55 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1839,7 +1386,7 @@
 			)
 		)
 		(property "Sim.Type" "PWL"
-			(at 72.39 78.74 0)
+			(at 82.55 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1848,7 +1395,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=+ 2=-"
-			(at 72.39 78.74 0)
+			(at 82.55 55.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1857,23 +1404,24 @@
 			)
 		)
 		(property "Sim.Params" "pwl=\"0 0 1 5\""
-			(at 82.55 80.01 0)
+			(at 86.36 57.404 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(pin "1"
-			(uuid "b6811a9c-4ff4-42c3-8bf9-66d1b9717d57")
+			(uuid "7dd5815e-659b-4d4d-9ecc-7c6af8b632aa")
 		)
 		(pin "2"
-			(uuid "a7134b81-a575-473f-836b-6a973c579673")
+			(uuid "8e4478eb-8d83-4317-a3dd-9808eddb91d9")
 		)
 		(instances
-			(project "SCS_Dual_comparator"
+			(project "Comparator"
 				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "B2")
+					(reference "B3")
 					(unit 1)
 				)
 			)
@@ -1881,232 +1429,15 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:0")
-		(at 93.98 83.82 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "4fd6a961-1212-4cf9-b4fb-ee6abf5ced3c")
-		(property "Reference" "#GND03"
-			(at 93.98 86.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "0"
-			(at 95.25 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 93.98 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 93.98 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 93.98 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5f383537-d06f-4316-859f-14a5af479a3f")
-		)
-		(instances
-			(project "SCS_Dual_comparator"
-				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "#GND03")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Basic_SPICE:Comparator_Dual")
-		(at 120.65 80.01 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "5a82bb76-e162-4f83-a5bc-e0234125c442")
-		(property "Reference" "CP1"
-			(at 125.73 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Comparator_Dual"
-			(at 124.46 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "Package_SO:TSSOP-8_4.4x3mm_P0.65mm"
-			(at 119.38 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/lmv339"
-			(at 137.16 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 120.65 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Name" "Texas Instruments"
-			(at 118.11 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Part_Number" "LMV393IPWR"
-			(at 118.11 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Mouser Part Number" "595-LMV393IPWR"
-			(at 119.38 99.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Sim.Library" "${SP_BASIC}\\Comp_lm393lv.lib"
-			(at 86.36 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Name" "LM393LV_Dual"
-			(at 77.47 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" "SUBCKT"
-			(at 73.66 77.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" "1=OUT1 2=IN1- 3=IN1+ 4=GND 5=IN2+ 6=IN2- 7=OUT2 8=V+"
-			(at 102.87 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "acb52385-0ec7-4623-a968-1b77ce874c9c")
-		)
-		(pin "2"
-			(uuid "5b752d46-ed5b-45fc-834c-6930d2ef9704")
-		)
-		(pin "3"
-			(uuid "cb9060e4-0862-4729-a8ef-791fb0207d53")
-		)
-		(pin "5"
-			(uuid "44ba4133-f7bf-40d9-bb75-19f3b5bf46cd")
-		)
-		(pin "6"
-			(uuid "f54e33b1-97f4-47b8-9519-d8743d8a2243")
-		)
-		(pin "7"
-			(uuid "df321cf9-870f-499f-bb14-9f7481cbcd52")
-		)
-		(pin "4"
-			(uuid "f812ea34-67d5-47a7-ab01-cd15708af61a")
-		)
-		(pin "8"
-			(uuid "062c3277-787e-4705-b795-f8bae38a1da3")
-		)
-		(instances
-			(project "SCS_Dual_comparator"
-				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "CP1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Simulation_SPICE:0")
-		(at 72.39 68.58 0)
+		(at 82.55 85.09 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "748514c5-a380-4ef1-ba25-7dc2a4c3888b")
-		(property "Reference" "#GND01"
-			(at 72.39 71.12 0)
+		(property "Reference" "#GND02"
+			(at 82.55 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2115,7 +1446,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 73.66 67.31 0)
+			(at 83.82 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2123,7 +1454,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 72.39 68.58 0)
+			(at 82.55 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2132,7 +1463,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 72.39 68.58 0)
+			(at 82.55 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2141,7 +1472,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 72.39 68.58 0)
+			(at 82.55 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2153,9 +1484,152 @@
 			(uuid "5b26d641-2330-41ad-a0f0-b262e9af14ce")
 		)
 		(instances
-			(project "SCS_Dual_comparator"
+			(project "Comparator"
 				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "#GND01")
+					(reference "#GND02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Basic_SPICE:Comparator")
+		(at 121.92 71.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7fb50849-5feb-45b2-8f37-e84ab9393b02")
+		(property "Reference" "U1"
+			(at 124.46 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "${SIM.PARAMS}"
+			(at 146.05 59.3091 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-353_SC-70-5"
+			(at 157.48 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/gpn/lmv393-n"
+			(at 151.13 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 121.92 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" "Texas Instruments"
+			(at 132.08 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" "LMV331M7/NOPB"
+			(at 130.81 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Mouser Part Number" "926-LMV331M7/NOPB"
+			(at 130.81 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Sim.Library" "../models/comparators.lib"
+			(at 88.9 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Name" "LM393LV"
+			(at 78.74 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Device" "SUBCKT"
+			(at 78.74 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=inp 2=gnd 3=inm 4=out 5=vcc"
+			(at 92.71 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "373f02f5-fb50-4918-90e5-46bfdda44f49")
+		)
+		(pin "2"
+			(uuid "c251e1b9-3227-4d40-b157-b72dfa9b0464")
+		)
+		(pin "3"
+			(uuid "5fe7bd5c-c9ac-4032-a2fc-e038d6290eac")
+		)
+		(pin "4"
+			(uuid "70a28f54-55ca-4e25-bd75-4470dc92a01e")
+		)
+		(pin "5"
+			(uuid "38b0f482-1779-4bcf-8611-c019e2a03227")
+		)
+		(instances
+			(project "Comparator"
+				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
+					(reference "U1")
 					(unit 1)
 				)
 			)
@@ -2219,9 +1693,75 @@
 			(uuid "522db37f-ba9f-4961-9fd0-bddf494e930d")
 		)
 		(instances
-			(project "SCS_Dual_comparator"
+			(project "Comparator"
 				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
 					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 132.08 58.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8aa351ce-585d-4106-bb62-c694c4a2a694")
+		(property "Reference" "#PWR04"
+			(at 132.08 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 132.08 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 132.08 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 132.08 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fb99958d-53bc-47d8-b914-2a05096ffa1e")
+		)
+		(instances
+			(project "Comparator"
+				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
+					(reference "#PWR04")
 					(unit 1)
 				)
 			)
@@ -2237,7 +1777,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9572d91c-af55-4d38-a558-ad3f0934789f")
-		(property "Reference" "R3"
+		(property "Reference" "R2"
 			(at 106.68 63.5 90)
 			(effects
 				(font
@@ -2246,7 +1786,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "12k"
+		(property "Value" "5k"
 			(at 106.68 66.04 90)
 			(effects
 				(font
@@ -2370,440 +1910,7 @@
 			(uuid "828974a5-9147-4720-b68e-7c8e0603945a")
 		)
 		(instances
-			(project "SCS_Dual_comparator"
-				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 134.62 58.42 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "9674d93d-15ad-439a-9b0f-223512cce8e3")
-		(property "Reference" "#PWR04"
-			(at 134.62 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+5V"
-			(at 134.62 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 134.62 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 134.62 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 134.62 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "bd2df583-bc77-4e00-91b1-25f75ad0f0f6")
-		)
-		(instances
-			(project "SCS_Dual_comparator"
-				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "#PWR04")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Basic_SPICE:Resistors  RK73H2BLTDD2152F")
-		(at 134.62 69.85 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "9c181559-23f0-4bfc-8ffc-d877846fc0a9")
-		(property "Reference" "R5"
-			(at 137.16 63.5 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "5k"
-			(at 137.16 66.04 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 134.62 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.koaspeer.com/catimages/Products/RK73H/RK73H.pdf"
-			(at 137.16 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Description" "Thick Film Resistors - SMD"
-			(at 139.7 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" "1=+ 2=-"
-			(at 132.08 39.624 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" "R"
-			(at 129.54 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Height" "0.7"
-			(at 142.24 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Name" "KOA Speer"
-			(at 144.78 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Part_Number" "RK73H2BLTDD2152F"
-			(at 147.32 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Mouser Part Number" "N/A"
-			(at 149.86 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/KOA-Speer/RK73H2BLTDD2152F?qs=WeIALVmW3zmyxMFsjVzMRw%3D%3D"
-			(at 152.4 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Render Name" "Résistance"
-			(at 132.08 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "33ee129b-7f1f-46c8-930d-16b57376397a")
-		)
-		(pin "2"
-			(uuid "9a86c75f-35bc-4506-8fdd-e6e3ab78c0a4")
-		)
-		(instances
-			(project "SCS_Dual_comparator"
-				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "R5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Simulation_SPICE:0")
-		(at 104.14 83.82 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "a05b0422-a61d-43d2-9bff-d5c9128a8673")
-		(property "Reference" "#GND04"
-			(at 104.14 86.36 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "0"
-			(at 105.41 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 104.14 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 104.14 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 104.14 83.82 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "3033dd50-641d-42ff-8025-0ce51cd7ea64")
-		)
-		(instances
-			(project "SCS_Dual_comparator"
-				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "#GND04")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Basic_SPICE:Resistors  RK73H2BLTDD2152F")
-		(at 93.98 82.55 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "a5e005df-8846-469b-9771-b0e36a5d889e")
-		(property "Reference" "R2"
-			(at 96.52 76.2 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "12k"
-			(at 96.52 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 93.98 57.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.koaspeer.com/catimages/Products/RK73H/RK73H.pdf"
-			(at 96.52 57.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Description" "Thick Film Resistors - SMD"
-			(at 99.06 57.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" "1=+ 2=-"
-			(at 91.44 52.324 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" "R"
-			(at 88.9 57.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Height" "0.7"
-			(at 101.6 57.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Name" "KOA Speer"
-			(at 104.14 57.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Part_Number" "RK73H2BLTDD2152F"
-			(at 106.68 57.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Mouser Part Number" "N/A"
-			(at 109.22 57.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/KOA-Speer/RK73H2BLTDD2152F?qs=WeIALVmW3zmyxMFsjVzMRw%3D%3D"
-			(at 111.76 57.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Render Name" "Résistance"
-			(at 91.44 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1b3e29fb-3ec9-47ed-a04b-85ae3a873454")
-		)
-		(pin "2"
-			(uuid "39791486-38d8-4a47-8787-f21ce95dac9c")
-		)
-		(instances
-			(project "SCS_Dual_comparator"
+			(project "Comparator"
 				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
 					(reference "R2")
 					(unit 1)
@@ -2812,16 +1919,17 @@
 		)
 	)
 	(symbol
-		(lib_id "Simulation_SPICE:0")
-		(at 144.78 78.74 0)
+		(lib_id "power:+5V")
+		(at 121.92 63.5 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b504beb7-3726-4b8c-9fd9-d599efc43413")
-		(property "Reference" "#GND05"
-			(at 144.78 81.28 0)
+		(fields_autoplaced yes)
+		(uuid "bf20ecc3-af82-4871-8296-c078db664b8f")
+		(property "Reference" "#PWR02"
+			(at 121.92 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2829,8 +1937,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "0"
-			(at 146.05 77.47 0)
+		(property "Value" "+5V"
+			(at 121.92 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2838,7 +1946,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 144.78 78.74 0)
+			(at 121.92 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2846,8 +1954,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
-			(at 144.78 78.74 0)
+		(property "Datasheet" ""
+			(at 121.92 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2856,7 +1964,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 144.78 78.74 0)
+			(at 121.92 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2865,12 +1973,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "90215639-20ab-44cd-85e8-19cc48a20f23")
+			(uuid "c57fa251-01b5-4ae8-91e2-8ae79a1ff7ce")
 		)
 		(instances
-			(project "SCS_Dual_comparator"
+			(project "Comparator"
 				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "#GND05")
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -2886,7 +1994,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c59c46ff-4f1a-4cfd-99b2-4a0c67c9da98")
-		(property "Reference" "R4"
+		(property "Reference" "R1"
 			(at 106.68 76.2 90)
 			(effects
 				(font
@@ -2895,7 +2003,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "82k"
+		(property "Value" "5k"
 			(at 106.68 78.74 90)
 			(effects
 				(font
@@ -3019,26 +2127,74 @@
 			(uuid "057d8c97-9647-4538-a0de-3598af7b35ca")
 		)
 		(instances
-			(project "SCS_Dual_comparator"
+			(project "Comparator"
 				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "R4")
+					(reference "R1")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 93.98 58.42 0)
+		(lib_id "Basic_SPICE:Resistors  RK73H2BLTDD2152F")
+		(at 132.08 69.85 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "d7815716-9329-42ab-b9a0-b1b172935298")
-		(property "Reference" "#PWR02"
-			(at 93.98 62.23 0)
+		(uuid "d9941c36-fe24-4b1e-89ec-bbbe2f5c129a")
+		(property "Reference" "R3"
+			(at 134.62 63.5 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "5k"
+			(at 134.62 66.04 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 132.08 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.koaspeer.com/catimages/Products/RK73H/RK73H.pdf"
+			(at 134.62 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Thick Film Resistors - SMD"
+			(at 137.16 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=+ 2=-"
+			(at 129.54 39.624 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3046,34 +2202,68 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
-			(at 93.98 53.34 0)
+		(property "Sim.Device" "R"
+			(at 127 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-			)
-		)
-		(property "Footprint" ""
-			(at 93.98 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(justify left)
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
-			(at 93.98 58.42 0)
+		(property "Height" "0.7"
+			(at 139.7 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 				(hide yes)
 			)
 		)
-		(property "Description" ""
-			(at 93.98 58.42 0)
+		(property "Manufacturer_Name" "KOA Speer"
+			(at 142.24 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" "RK73H2BLTDD2152F"
+			(at 144.78 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Mouser Part Number" "N/A"
+			(at 147.32 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/KOA-Speer/RK73H2BLTDD2152F?qs=WeIALVmW3zmyxMFsjVzMRw%3D%3D"
+			(at 149.86 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Render Name" "Résistance"
+			(at 129.54 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3082,12 +2272,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "3f31eea8-7e76-47aa-be77-389ea56e9ed4")
+			(uuid "b37d78a5-3ada-4874-8ad7-0cdff24ab56f")
+		)
+		(pin "2"
+			(uuid "a3141ac4-3f2b-4be2-9b07-c7228e3fd90e")
 		)
 		(instances
-			(project "SCS_Dual_comparator"
+			(project "Comparator"
 				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "#PWR02")
+					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -3095,15 +2288,15 @@
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:0")
-		(at 72.39 85.09 0)
+		(at 82.55 62.23 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "dad1340a-b229-4f4b-8f90-31157fb360d0")
-		(property "Reference" "#GND02"
-			(at 72.39 87.63 0)
+		(property "Reference" "#GND04"
+			(at 82.55 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3112,7 +2305,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 73.66 83.82 0)
+			(at 83.82 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3120,7 +2313,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 72.39 85.09 0)
+			(at 82.55 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3129,7 +2322,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 72.39 85.09 0)
+			(at 82.55 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3138,7 +2331,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 72.39 85.09 0)
+			(at 82.55 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3150,26 +2343,25 @@
 			(uuid "d314c5b8-09c6-488a-8427-2b34596e8654")
 		)
 		(instances
-			(project "SCS_Dual_comparator"
+			(project "Comparator"
 				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "#GND02")
+					(reference "#GND04")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 144.78 63.5 0)
+		(lib_id "Simulation_SPICE:0")
+		(at 104.14 83.82 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "e864820a-442e-488d-bef6-5121d65d210d")
-		(property "Reference" "#PWR05"
-			(at 144.78 67.31 0)
+		(uuid "dc197705-040f-44f3-8cb5-0efb26c69902")
+		(property "Reference" "#GND03"
+			(at 104.14 86.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3177,8 +2369,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V"
-			(at 144.78 58.42 0)
+		(property "Value" "0"
+			(at 105.41 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3186,7 +2378,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 144.78 63.5 0)
+			(at 104.14 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3194,8 +2386,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
-			(at 144.78 63.5 0)
+		(property "Datasheet" "~"
+			(at 104.14 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3204,7 +2396,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 144.78 63.5 0)
+			(at 104.14 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3213,165 +2405,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "8016ac6c-8349-48b4-a170-88581fa5d8b1")
+			(uuid "a158212e-d73d-47ba-b401-30e2e52dd907")
 		)
 		(instances
-			(project "SCS_Dual_comparator"
+			(project "Comparator"
 				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "#PWR05")
+					(reference "#GND03")
 					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Basic_SPICE:Comparator_Dual")
-		(at 120.65 71.12 0)
-		(unit 2)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "fda85cfb-a55c-48cf-ac82-6d98ab581093")
-		(property "Reference" "CP1"
-			(at 125.73 67.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Comparator_Dual"
-			(at 124.46 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "Package_SO:TSSOP-8_4.4x3mm_P0.65mm"
-			(at 119.38 87.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/gpn/lmv339"
-			(at 137.16 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 120.65 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Name" "Texas Instruments"
-			(at 118.11 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer_Part_Number" "LMV393IPWR"
-			(at 118.11 85.09 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Mouser Part Number" "595-LMV393IPWR"
-			(at 119.38 90.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Sim.Library" "${SP_BASIC}\\Comp_lm393lv.lib"
-			(at 86.36 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Name" "LM393LV_Dual"
-			(at 77.47 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" "SUBCKT"
-			(at 73.66 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" "1=OUT1 2=IN1- 3=IN1+ 4=GND 5=IN2+ 6=IN2- 7=OUT2 8=V+"
-			(at 102.87 59.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "282fe028-7bc2-43bb-8eb2-dbe9fb9d1dde")
-		)
-		(pin "2"
-			(uuid "d94adbce-3691-4331-b4b1-bb6573a23176")
-		)
-		(pin "3"
-			(uuid "9c107f0f-1568-4429-bbfc-7c315294f2d5")
-		)
-		(pin "5"
-			(uuid "4fc2bbc8-a859-4add-a8c5-70eec72f9781")
-		)
-		(pin "6"
-			(uuid "0a5962b7-2450-4c1f-a7c5-6d82aa03aa59")
-		)
-		(pin "7"
-			(uuid "748944ba-a4db-4d5e-8fd7-17fb0a60d4a6")
-		)
-		(pin "4"
-			(uuid "1ba67136-166f-40e2-b244-4bc84fa8e33a")
-		)
-		(pin "8"
-			(uuid "386693d6-5aff-4a7b-95b9-529ad0e6aecb")
-		)
-		(instances
-			(project "SCS_Dual_comparator"
-				(path "/da7d0887-8b86-4d82-9f15-b294c3b81666"
-					(reference "CP1")
-					(unit 2)
 				)
 			)
 		)

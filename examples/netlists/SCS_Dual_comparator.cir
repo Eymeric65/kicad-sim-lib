@@ -1,0 +1,12 @@
+.title KiCad schematic
+.include models/comparators.lib
+XCP1 /out /0.75 /in 0 /4.25 /in /out +5V LM393LV_DUAL
+R5 /out +5V 5k
+R2 0 /0.75 12k
+R4 0 /4.25 82k
+VB2 /in 0 PWL( 0 0 1 5 ) 
+R1 /0.75 +5V 82k
+VB1 +5V 0 DC 5 
+R3 /4.25 +5V 12k
+.tran 200m 1 0
+.end

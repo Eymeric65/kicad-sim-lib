@@ -93,7 +93,7 @@
 					(hide yes)
 				)
 			)
-			(property "Sim.Library" "${SP_BASIC}\\OpAmp_tlv9062.lib"
+			(property "Sim.Library" "../models/opamps.lib"
 				(at -33.02 10.16 0)
 				(effects
 					(font
@@ -102,7 +102,7 @@
 					(hide yes)
 				)
 			)
-			(property "Sim.Name" "TLV9062_Mono"
+			(property "Sim.Name" "TLV9061"
 				(at -43.18 7.62 0)
 				(effects
 					(font
@@ -120,7 +120,7 @@
 					(hide yes)
 				)
 			)
-			(property "Sim.Pins" "1=IN+ 2=VEE 3=IN- 4=OUT 5=Vcc"
+			(property "Sim.Pins" "1=inp 2=vee 3=inm 4=out 5=vcc"
 				(at -29.21 12.7 0)
 				(effects
 					(font
@@ -1026,7 +1026,7 @@
 				(hide yes)
 			)
 		)
-		(property "Sim.Library" "${SP_BASIC}\\OpAmp_tlv9062.lib"
+		(property "Sim.Library" "../models/opamps.lib"
 			(at 67.31 58.42 0)
 			(effects
 				(font
@@ -1035,7 +1035,7 @@
 				(hide yes)
 			)
 		)
-		(property "Sim.Name" "TLV9062_Mono"
+		(property "Sim.Name" "TLV9061"
 			(at 57.15 60.96 0)
 			(effects
 				(font
@@ -1053,7 +1053,7 @@
 				(hide yes)
 			)
 		)
-		(property "Sim.Pins" "1=IN+ 2=VEE 3=IN- 4=OUT 5=Vcc"
+		(property "Sim.Pins" "1=inp 2=vee 3=inm 4=out 5=vcc"
 			(at 71.12 55.88 0)
 			(effects
 				(font

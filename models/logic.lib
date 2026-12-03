@@ -1,0 +1,127 @@
+* kicad-sim-lib: logic gates and flip-flops
+* MIT License, see LICENSE.
+*
+* Logic made of smooth behavioural sources, not of ngspice's digital (XSPICE) models: it runs in
+* every ngspice, including the WebAssembly one used in the browser, which has no XSPICE.
+* Inside a model, a logic level is a voltage between 0 and 1; only the outputs are scaled to VCC.
+*
+* What it models: input thresholds (and hysteresis for Schmitt inputs), propagation delay,
+* output resistance, input capacitance, preset/clear priority of the flip-flop.
+* What it ignores: setup/hold violations, metastability, supply current, input clamp diodes.
+
+**************************************************************************************************
+* Building blocks
+**************************************************************************************************
+
+* LOGIC_OUT: logic level l (0..1) -> output y, delayed by tpd and driven through roh (sourcing)
+* or rol (sinking). The RC crosses 0.5 after tpd for a full 0 -> 1 step, then the level is
+* squared again.
+.SUBCKT LOGIC_OUT l y vcc gnd params: tpd=5n roh=70 rol=45
+.func step(x, w) {0.5*(1+tanh(x/w))}
+Rd l d 1k
+Cd d gnd {tpd/0.693147/1k}
+Bo o gnd V = V(vcc,gnd) * step(V(d,gnd) - 0.5, 0.02)
+Bout gnd y I = (V(o,gnd) - V(y,gnd)) / (rol + (roh - rol)*step(V(o,gnd) - V(y,gnd), 10m))
+.ENDS
+
+* SCHMITT: input in -> logic level l (0..1) with hysteresis. The thresholds are fractions of VCC:
+* rising above vtp*VCC goes high, falling below vtn*VCC goes low.
+.SUBCKT SCHMITT in l vcc gnd params: vtp=0.54 vtn=0.345 vw=0.03 cin=3p
+.func step(x, w) {0.5*(1+tanh(x/w))}
+Bl l0 gnd V = step(V(in,gnd) - V(vcc,gnd)*(vtp - (vtp - vtn)*V(l,gnd)), vw)
+Rl l0 l 100
+Cl l gnd 10f
+Cin in gnd {cin}
+.ENDS
+
+**************************************************************************************************
+* Single gates, AHCT family (TTL input thresholds), from the TI SN74AHCT1G08 datasheet (SCLS315S):
+* VIH 2 V / VIL 0.8 V (threshold taken at 1.4 V), tpd 5 ns typical at 5 V and 15 pF,
+* VOL 0.36 V / VOH 3.94 V at 8 mA at 4.5 V (45 ohm sinking, 70 ohm sourcing), input capacitance 4 pF.
+* Ports follow the SOT-23-5 pinout: A B GND Y VCC.
+**************************************************************************************************
+.SUBCKT AHCT_IN in l gnd params: vth=1.4 vw=0.05 cin=4p
+.func step(x, w) {0.5*(1+tanh(x/w))}
+Bl l gnd V = step(V(in,gnd) - vth, vw)
+Cin in gnd {cin}
+.ENDS
+
+.SUBCKT SN74AHCT1G08 a b gnd y vcc params: tpd=5n roh=70 rol=45
+XA a la gnd AHCT_IN
+XB b lb gnd AHCT_IN
+Bf f gnd V = V(la,gnd)*V(lb,gnd)
+XO f y vcc gnd LOGIC_OUT tpd={tpd} roh={roh} rol={rol}
+.ENDS
+
+.SUBCKT SN74AHCT1G00 a b gnd y vcc params: tpd=5n roh=70 rol=45
+XA a la gnd AHCT_IN
+XB b lb gnd AHCT_IN
+Bf f gnd V = 1 - V(la,gnd)*V(lb,gnd)
+XO f y vcc gnd LOGIC_OUT tpd={tpd} roh={roh} rol={rol}
+.ENDS
+
+.SUBCKT SN74AHCT1G32 a b gnd y vcc params: tpd=5n roh=70 rol=45
+XA a la gnd AHCT_IN
+XB b lb gnd AHCT_IN
+Bf f gnd V = 1 - (1 - V(la,gnd))*(1 - V(lb,gnd))
+XO f y vcc gnd LOGIC_OUT tpd={tpd} roh={roh} rol={rol}
+.ENDS
+
+.SUBCKT SN74AHCT1G02 a b gnd y vcc params: tpd=5n roh=70 rol=45
+XA a la gnd AHCT_IN
+XB b lb gnd AHCT_IN
+Bf f gnd V = (1 - V(la,gnd))*(1 - V(lb,gnd))
+XO f y vcc gnd LOGIC_OUT tpd={tpd} roh={roh} rol={rol}
+.ENDS
+
+.SUBCKT SN74AHCT1G86 a b gnd y vcc params: tpd=5n roh=70 rol=45
+XA a la gnd AHCT_IN
+XB b lb gnd AHCT_IN
+Bf f gnd V = V(la,gnd) + V(lb,gnd) - 2*V(la,gnd)*V(lb,gnd)
+XO f y vcc gnd LOGIC_OUT tpd={tpd} roh={roh} rol={rol}
+.ENDS
+
+**************************************************************************************************
+* D flip-flop, falling-edge triggered, with active-low preset and clear: one half of the TI
+* SN74HCS72-Q1 (SCLS774). From the datasheet at 4.5 V:
+*   Schmitt inputs, VT+ 1.7..3.15 V and VT- 0.9..2.2 V (no typical given: the middle is used,
+*   as a fraction of VCC so it follows the supply)
+*   tpd 8 ns (CLK, PRE or CLR to Q), VOL 0.18 V / VOH 4.3 V at 6 mA at 4.5 V (30 / 33 ohm)
+* Function table: PRE low -> Q high; CLR low -> Q low; both low -> Q and /Q both high (not
+* stable once released); otherwise Q takes D on the falling edge of CLK.
+*
+* Inside: a master latch (follows D while CLK is high) and a slave latch (follows the master
+* while CLK is low). Each latch keeps its state on a small capacitor, through a steep step so
+* the memory is truly bistable (a half-way state can't last).
+* Ports: d clk pre_n clr_n q q_n vcc gnd
+**************************************************************************************************
+.SUBCKT DFF_NEG_PC d clk pre_n clr_n q q_n vcc gnd params: tpd=8n roh=33 rol=30
+.func hold(x) {0.5*(1+tanh((x-0.5)/0.1))}
+XD d ld vcc gnd SCHMITT
+XC clk lc vcc gnd SCHMITT
+XP pre_n lp vcc gnd SCHMITT
+XR clr_n lr vcc gnd SCHMITT
+* p and r are 1 when preset / clear are active
+Bp p gnd V = 1 - V(lp,gnd)
+Br r gnd V = 1 - V(lr,gnd)
+* master: transparent while CLK is high, forced by preset / clear
+Bm mi gnd V = V(p,gnd) + (1 - V(p,gnd))*(1 - V(r,gnd))*(V(lc,gnd)*V(ld,gnd) + (1 - V(lc,gnd))*hold(V(m,gnd)))
+Rm mi m 1k
+Cm m gnd 1p
+* slave: transparent while CLK is low
+Bs si gnd V = V(p,gnd) + (1 - V(p,gnd))*(1 - V(r,gnd))*((1 - V(lc,gnd))*hold(V(m,gnd)) + V(lc,gnd)*hold(V(s,gnd)))
+Rs si s 1k
+Cs s gnd 1p
+* outputs
+Bq lq gnd V = V(p,gnd) + (1 - V(p,gnd))*(1 - V(r,gnd))*V(s,gnd)
+Bqn lqn gnd V = V(r,gnd) + (1 - V(r,gnd))*(1 - V(p,gnd))*(1 - V(s,gnd))
+* the inputs and the latches take about 2 ns, the output stage the rest of tpd
+XQ lq q vcc gnd LOGIC_OUT tpd={tpd-2n} roh={roh} rol={rol}
+XQN lqn q_n vcc gnd LOGIC_OUT tpd={tpd-2n} roh={roh} rol={rol}
+.ENDS
+
+* SN74HCS72 (SOIC-14 / TSSOP-14): 1CLR 1D 1CLK 1PRE 1Q 1Q_N GND 2Q_N 2Q 2PRE 2CLK 2D 2CLR VCC
+.SUBCKT SN74HCS72 clr1 d1 clk1 pre1 q1 qn1 gnd qn2 q2 pre2 clk2 d2 clr2 vcc
+XA d1 clk1 pre1 clr1 q1 qn1 vcc gnd DFF_NEG_PC
+XB d2 clk2 pre2 clr2 q2 qn2 vcc gnd DFF_NEG_PC
+.ENDS

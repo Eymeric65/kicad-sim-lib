@@ -1,0 +1,10 @@
+.title KiCad schematic
+.include models/mosfets.lib
+R2 Net-_Q1-Pad1_ Net-_B1-N+_ 10k
+XQ1 Net-_Q1-Pad1_ Net-_C1-Pad1_ Net-_Q1-Pad3_ Si2343CDS
+R1 Net-_Q1-Pad3_ 0 20k
+C1 Net-_C1-Pad1_ 0 c=10u ic=5
+R3 Net-_B1-N+_ 0 100k
+VB1 Net-_B1-N+_ 0 PWL( 0 5 1 5 1.01 0 ) 
+.tran 100m 4 0 80m uic
+.end
